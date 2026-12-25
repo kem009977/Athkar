@@ -92,13 +92,13 @@ $('reset-progress').addEventListener('click',()=>{if(confirm('هل تريد إع
 
 $('ota-update').addEventListener('click',async()=>{
  const status=$('ota-status'); const button=$('ota-update');
- if(!Capacitor.isNativePlatform()){status.textContent='تحديث OTA متاح في نسخة أندرويد المثبتة فقط.';return;}
- button.disabled=true;status.textContent='جارٍ التحقق من وجود تحديث...';
+ if(!Capacitor.isNativePlatform()){status.textContent='تحديث OTA يعمل على نسخة أندرويد المثبتة فقط.';return;}
+ button.disabled=true;status.textContent='جارٍ قراءة حالة حزمة التطبيق...';
  try{
-  const result=await CapacitorUpdater.sync();
-  if(result?.url){status.textContent='تم تنزيل التحديث. سيتم تطبيقه وفق آلية الخدمة.';toast('تم العثور على تحديث.');}
-  else{status.textContent='التطبيق محدث بالفعل أو لا يوجد إصدار جديد.';toast('لا يوجد تحديث جديد حالياً.');}
- }catch(error){console.error(error);status.textContent='تعذر التحديث. تحقق من إعداد خدمة OTA والاتصال بالإنترنت.';toast('فشل التحقق من التحديث.');}
+  const bundle=await CapacitorUpdater.current();
+  status.textContent='الحزمة الحالية: '+(bundle?.version||bundle?.id||'الإصدار المثبت')+'. خدمة Capgo تتحقق تلقائياً وفق إعدادات القناة عند تشغيل التطبيق؛ تأكد من رفع إصدار جديد إلى قناة التطبيق.';
+  toast('تم فحص حالة حزمة التطبيق.');
+ }catch(error){console.error(error);status.textContent='تعذر قراءة حالة التحديث. تحقق من تثبيت إضافة Capgo وإعدادها في نسخة Android.';toast('تعذر قراءة حالة OTA.');}
  finally{button.disabled=false;}
 });
 
