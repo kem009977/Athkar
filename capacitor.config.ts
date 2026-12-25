@@ -12,8 +12,6 @@ const config: CapacitorConfig = {
     },
     CapacitorUpdater: {
       autoUpdate: true,
-      updateUrl: 'https://api.capgo.app/updates',
-      statsUrl: 'https://api.capgo.app/stats'
     }
   },
   server: {
